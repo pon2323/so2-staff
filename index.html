@@ -107,7 +107,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-display text-lg sm:text-xl tracking-wider text-white">SO2 <span class="text-so2-orange">STAFF HQ</span></span>
-                            <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-tactical font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-tactical font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                                 <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                                 <span id="syncStatusText">CONNECTING...</span>
                             </span>
@@ -363,13 +363,12 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // PIN-код для входа в режим редактора (можешь сменить на свой)
+        // PIN-код для входа в режим редактора
         const EDITOR_PIN = "7355608";
 
-        // Твой конфиг из Firebase Console
+        // Точный конфиг твоего проекта so2-staff
         const firebaseConfig = {
             apiKey: "AIzaSyDGEXK9iPSs3UQtVf2vBkCLi1MvXCRqA_4",
             authDomain: "so2-staff.firebaseapp.com",
@@ -455,7 +454,7 @@
             scores: {},
             staffList: [],
             newsList: [],
-            user: null
+            dbReady: false
         };
 
         function playTacticalClick(freq = 620, duration = '32n') {
@@ -507,44 +506,40 @@
         };
 
         let db = null;
-        let auth = null;
-        const appId = 'so2-staff-portal';
 
-        async function initFirebase() {
+        function initFirebase() {
             try {
                 const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
                 db = getFirestore(app);
-
-                await signInAnonymously(auth);
-
-                onAuthStateChanged(auth, (user) => {
-                    if (!user) return;
-                    state.user = user;
-                    document.getElementById('syncStatusText').textContent = 'LIVE SYNC';
-                    setupRealtimeListeners();
-                });
+                setupRealtimeListeners();
             } catch (err) {
-                console.error('Firebase error:', err);
-                document.getElementById('syncStatusText').textContent = 'LOCAL MODE';
-                document.getElementById('syncDot').classList.replace('bg-emerald-400', 'bg-amber-400');
-                state.staffList = DEFAULT_STAFF.map((item, idx) => ({ id: 'local_' + idx, ...item }));
-                state.newsList = DEFAULT_NEWS.map((item, idx) => ({ id: 'news_' + idx, ...item }));
-                renderStaff();
-                renderNews();
-                showToast('База не подключена', 'Проверьте Firestore Rules и ключи Firebase.', 'danger');
+                console.error('Firebase init error:', err);
+                fallbackLocal('Ошибка инициализации Firebase');
             }
         }
 
-        function setupRealtimeListeners() {
-            if (!db || !state.user) return;
+        function fallbackLocal(reason) {
+            document.getElementById('syncStatusText').textContent = 'LOCAL MODE';
+            document.getElementById('syncDot').classList.replace('bg-emerald-400', 'bg-amber-400');
+            state.staffList = DEFAULT_STAFF.map((item, idx) => ({ id: 'local_' + idx, ...item }));
+            state.newsList = DEFAULT_NEWS.map((item, idx) => ({ id: 'news_' + idx, ...item }));
+            renderStaff();
+            renderNews();
+            showToast('Локальный режим', reason, 'danger');
+        }
 
-            const staffCol = collection(db, 'artifacts', appId, 'public', 'data', 'staff_roster');
-            const newsCol = collection(db, 'artifacts', appId, 'public', 'data', 'staff_news');
+        function setupRealtimeListeners() {
+            const staffCol = collection(db, 'staff_roster');
+            const newsCol = collection(db, 'staff_news');
 
             onSnapshot(staffCol, async (snapshot) => {
-                if (snapshot.empty && !localStorage.getItem('so2_seeded_once')) {
-                    localStorage.setItem('so2_seeded_once', '1');
+                state.dbReady = true;
+                document.getElementById('syncStatusText').textContent = 'LIVE SYNC';
+                document.getElementById('syncDot').classList.remove('bg-amber-400');
+                document.getElementById('syncDot').classList.add('bg-emerald-400');
+
+                if (snapshot.empty && !localStorage.getItem('so2_seeded_v2')) {
+                    localStorage.setItem('so2_seeded_v2', '1');
                     for (const member of DEFAULT_STAFF) {
                         await addDoc(staffCol, { ...member, createdAt: Date.now() });
                     }
@@ -566,13 +561,13 @@
                 state.staffList = items;
                 renderStaff();
             }, (error) => {
-                console.error('Staff sync error:', error);
-                showToast('Ошибка Firestore', 'Откройте Rules в Firebase и разрешите чтение/запись.', 'danger');
+                console.error('Firestore staff error:', error);
+                fallbackLocal('Firestore отклонил запрос: ' + error.code);
             });
 
             onSnapshot(newsCol, async (snapshot) => {
-                if (snapshot.empty && !localStorage.getItem('so2_news_seeded')) {
-                    localStorage.setItem('so2_news_seeded', '1');
+                if (snapshot.empty && !localStorage.getItem('so2_news_seeded_v2')) {
+                    localStorage.setItem('so2_news_seeded_v2', '1');
                     for (const n of DEFAULT_NEWS) {
                         await addDoc(newsCol, { ...n, createdAt: Date.now() });
                     }
@@ -586,7 +581,7 @@
                 state.newsList = items;
                 renderNews();
             }, (error) => {
-                console.error('News sync error:', error);
+                console.error('Firestore news error:', error);
             });
         }
 
@@ -663,8 +658,8 @@
 
         window.deleteStaffMember = async function(id) {
             try {
-                if (db && state.user && !id.startsWith('local_')) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff_roster', id));
+                if (db && state.dbReady && !id.startsWith('local_')) {
+                    await deleteDoc(doc(db, 'staff_roster', id));
                 }
                 playTacticalClick(320);
                 showToast('Состав обновлён', 'Участник удалён из штаба.', 'info');
@@ -685,19 +680,19 @@
             };
 
             try {
-                if (db && state.user) {
-                    const staffCol = collection(db, 'artifacts', appId, 'public', 'data', 'staff_roster');
+                if (db && state.dbReady) {
+                    const staffCol = collection(db, 'staff_roster');
                     if (id && !id.startsWith('local_')) {
-                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff_roster', id), payload);
+                        await updateDoc(doc(db, 'staff_roster', id), payload);
                     } else {
                         await addDoc(staffCol, { ...payload, createdAt: Date.now() });
                     }
                 }
                 closeModal('staffModal');
                 playTacticalClick(780);
-                showToast('Синхронизировано', `Данные для ${payload.nick} обновлены у всех пользователей.`, 'success');
+                showToast('Синхронизировано', `Данные для ${payload.nick} обновлены в облаке.`, 'success');
             } catch (err) {
-                showToast('Ошибка сохранения', 'Проверьте права Firestore Rules.', 'danger');
+                showToast('Ошибка сохранения', 'Проверьте правила Firestore Rules.', 'danger');
             }
         });
 
@@ -757,8 +752,8 @@
 
         window.deleteNewsItem = async function(id) {
             try {
-                if (db && state.user && !id.startsWith('news_')) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff_news', id));
+                if (db && state.dbReady && !id.startsWith('news_')) {
+                    await deleteDoc(doc(db, 'staff_news', id));
                 }
                 playTacticalClick(320);
                 showToast('Новость удалена', 'Лента обновлена для всех участников.', 'info');
@@ -779,10 +774,10 @@
             };
 
             try {
-                if (db && state.user) {
-                    const newsCol = collection(db, 'artifacts', appId, 'public', 'data', 'staff_news');
+                if (db && state.dbReady) {
+                    const newsCol = collection(db, 'staff_news');
                     if (id && !id.startsWith('news_')) {
-                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'staff_news', id), payload);
+                        await updateDoc(doc(db, 'staff_news', id), payload);
                     } else {
                         await addDoc(newsCol, { ...payload, createdAt: Date.now() });
                     }
@@ -922,7 +917,7 @@
 
         document.getElementById('editorModeToggle').addEventListener('click', () => {
             if (!state.editorMode) {
-                const pin = prompt('Введите PIN-код руководства (по умолчанию 7355608):');
+                const pin = prompt('Введите PIN-код руководства (7355608):');
                 if (pin !== EDITOR_PIN) {
                     playTacticalClick(220);
                     showToast('Доступ запрещён', 'Неверный PIN-код редактора.', 'danger');
@@ -946,8 +941,8 @@
         });
 
         document.getElementById('seedDefaultsBtn').addEventListener('click', async () => {
-            if (db && state.user) {
-                const staffCol = collection(db, 'artifacts', appId, 'public', 'data', 'staff_roster');
+            if (db && state.dbReady) {
+                const staffCol = collection(db, 'staff_roster');
                 for (const m of DEFAULT_STAFF) await addDoc(staffCol, { ...m, createdAt: Date.now() });
                 showToast('База пополнена', 'Добавлены шаблонные карточки модерации.', 'success');
             }
