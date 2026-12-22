@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SO2 STAFF HQ | Поиск Напарников и Команды</title>
+    <title>SO2 STAFF HQ | Новогодний Штаб Модерации</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,17 +17,16 @@
                 extend: {
                     colors: {
                         so2: {
-                            bg: '#0b0d10',
-                            card: '#14181f',
-                            cardHover: '#1a2029',
-                            border: '#252c38',
+                            bg: '#090d14',
+                            card: '#131a24',
+                            cardHover: '#192230',
+                            border: '#253142',
                             orange: '#ff7a00',
                             gold: '#ffb800',
-                            cyan: '#00e5ff',
-                            arcane: '#e11d48',
-                            legendary: '#c026d3',
-                            epic: '#7c3aed',
-                            rare: '#2563eb',
+                            cyan: '#38bdf8',
+                            snow: '#e0f2fe',
+                            xmasRed: '#ef4444',
+                            xmasGreen: '#22c55e',
                         }
                     },
                     fontFamily: {
@@ -42,21 +41,53 @@
 
     <style>
         body {
-            background-color: #0b0d10;
+            background-color: #090d14;
             color: #e2e8f0;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(255, 122, 0, 0.06) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(255, 184, 0, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(239, 68, 68, 0.08) 0%, transparent 48%),
                 linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
         }
 
-        .rarity-nameless { border-left: 4px solid #ffb800; box-shadow: -4px 0 15px -4px rgba(255, 184, 0, 0.4); }
-        .rarity-arcane { border-left: 4px solid #e11d48; box-shadow: -4px 0 15px -4px rgba(225, 29, 72, 0.4); }
-        .rarity-legendary { border-left: 4px solid #d946ef; box-shadow: -4px 0 15px -4px rgba(217, 70, 239, 0.4); }
-        .rarity-epic { border-left: 4px solid #8b5cf6; box-shadow: -4px 0 15px -4px rgba(139, 92, 246, 0.4); }
-        .rarity-rare { border-left: 4px solid #3b82f6; box-shadow: -4px 0 15px -4px rgba(59, 130, 246, 0.4); }
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .garland {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 4px 12px 0;
+            pointer-events: none;
+        }
+        .bulb {
+            width: 8px;
+            height: 12px;
+            border-radius: 999px;
+            animation: bulbGlow 1.6s infinite alternate;
+        }
+        .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+        .bulb:nth-child(4n+2) { background: #ffb800; box-shadow: 0 0 10px #ffb800; animation-delay: 0.35s; }
+        .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.7s; }
+        .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.05s; }
+        @keyframes bulbGlow {
+            from { opacity: 0.45; transform: translateY(0); }
+            to { opacity: 1; transform: translateY(1px); }
+        }
+
+        .rarity-nameless { border-left: 4px solid #ffb800; box-shadow: -4px 0 15px -4px rgba(255, 184, 0, 0.42); }
+        .rarity-arcane { border-left: 4px solid #e11d48; box-shadow: -4px 0 15px -4px rgba(225, 29, 72, 0.42); }
+        .rarity-legendary { border-left: 4px solid #d946ef; box-shadow: -4px 0 15px -4px rgba(217, 70, 239, 0.42); }
+        .rarity-epic { border-left: 4px solid #8b5cf6; box-shadow: -4px 0 15px -4px rgba(139, 92, 246, 0.42); }
+        .rarity-rare { border-left: 4px solid #3b82f6; box-shadow: -4px 0 15px -4px rgba(59, 130, 246, 0.42); }
 
         @keyframes karambitInspect {
             0% { transform: rotate(0deg) scale(1); }
@@ -74,22 +105,56 @@
         .c4-led-fast { animation: c4Pulse 0.25s infinite; }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0b0d10; }
-        ::-webkit-scrollbar-thumb { background: #252c38; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #ff7a00; }
+        ::-webkit-scrollbar-track { background: #090d14; }
+        ::-webkit-scrollbar-thumb { background: #253142; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffb800; }
 
         .tactical-clip {
             clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
         }
+
+        @keyframes introFadeOut {
+            to { opacity: 0; visibility: hidden; transform: scale(1.03); }
+        }
+        .intro-hide { animation: introFadeOut 0.55s ease forwards; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-so2-orange selection:text-black pb-24">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-so2-gold selection:text-black pb-24">
 
-    <header class="sticky top-0 z-40 bg-[#0b0d10]/90 backdrop-blur-md border-b border-so2-border">
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Новогоднее интро при входе -->
+    <div id="xmasIntro" class="fixed inset-0 z-[60] bg-[#070b12]/95 backdrop-blur-md flex items-center justify-center p-6">
+        <div class="max-w-md w-full bg-so2-card border border-so2-gold/40 rounded-3xl p-7 text-center space-y-5 shadow-2xl shadow-so2-gold/10">
+            <div class="text-4xl">🎄❄️🎅</div>
+            <div class="space-y-1.5">
+                <p class="text-xs font-tactical uppercase tracking-[0.25em] text-sky-300">Winter Edition • 2026–2027</p>
+                <h2 class="font-display text-2xl text-white">SO2 <span class="text-so2-gold">STAFF HQ</span></h2>
+                <p class="text-sm text-slate-300">С наступающим Новым годом! Вход в штаб включает праздничный саундтрек.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <button id="enterWithMusicBtn" class="tactical-clip px-5 py-3 bg-gradient-to-r from-so2-orange to-so2-gold text-black font-tactical font-bold uppercase tracking-wider text-sm hover:brightness-110 transition">
+                    🎶 Войти с музыкой
+                </button>
+                <button id="enterSilentBtn" class="px-4 py-3 rounded-xl bg-so2-bg border border-so2-border text-slate-300 hover:text-white font-tactical font-bold uppercase tracking-wider text-sm transition">
+                    Без звука
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-[#090d14]/90 backdrop-blur-md border-b border-so2-border">
+        <div class="garland" aria-hidden="true">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between py-3 gap-3">
                 <div class="flex items-center gap-3">
-                    <button id="karambitBtn" title="Осмотреть Karambit Gold (Пасхалка)" class="group relative w-11 h-11 rounded-xl bg-gradient-to-br from-[#1f2633] to-[#11151c] border border-so2-gold/40 flex items-center justify-center hover:border-so2-gold transition-all shadow-lg shadow-so2-gold/10 cursor-pointer">
+                    <button id="karambitBtn" title="Осмотреть Karambit Gold (Пасхалка)" class="group relative w-11 h-11 rounded-xl bg-gradient-to-br from-[#1f2937] to-[#111827] border border-so2-gold/50 flex items-center justify-center hover:border-so2-gold transition-all shadow-lg shadow-so2-gold/10 cursor-pointer">
                         <svg id="karambitSvg" class="w-7 h-7 text-so2-gold transition-transform" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="14" cy="48" r="6" stroke="currentColor" stroke-width="3.5"/>
                             <path d="M18 43C22 38 26 35 30 33" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
@@ -101,22 +166,28 @@
                                 </linearGradient>
                             </defs>
                         </svg>
+                        <span class="absolute -top-1.5 -left-1 text-xs">🎅</span>
                         <span class="absolute -bottom-1 -right-1 text-[9px] font-tactical font-bold bg-so2-gold text-black px-1 rounded">F</span>
                     </button>
 
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-display text-lg sm:text-xl tracking-wider text-white">SO2 <span class="text-so2-orange">STAFF HQ</span></span>
+                            <span class="font-display text-lg sm:text-xl tracking-wider text-white">SO2 <span class="text-so2-gold">STAFF HQ</span></span>
                             <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-tactical font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                                 <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                                 <span id="syncStatusText">CONNECTING...</span>
                             </span>
                         </div>
-                        <p class="text-xs text-slate-400 font-medium">Поиск Напарников / Команды • Штаб Модерации</p>
+                        <p class="text-xs text-slate-400 font-medium">Поиск Напарников / Команды • Новогодний Штаб</p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="musicToggleBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-so2-card hover:bg-so2-cardHover border border-sky-400/40 text-sky-300 text-xs font-tactical font-bold tracking-wider uppercase transition active:scale-95">
+                        <span id="musicIcon">🔇</span>
+                        <span id="musicLabel">Музыка: ВЫКЛ</span>
+                    </button>
+
                     <button id="goldBegBtn" class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-so2-card hover:bg-so2-cardHover border border-so2-gold/30 text-so2-gold text-xs font-tactical font-bold tracking-wider uppercase transition active:scale-95">
                         <span>🪙</span>
                         <span>Дать голду</span>
@@ -127,7 +198,7 @@
                         <span class="font-bold tracking-widest">C4: <span id="c4DisplayCode">7355608</span></span>
                     </button>
 
-                    <button id="editorModeToggle" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-so2-card border border-so2-border hover:border-so2-orange text-xs sm:text-sm font-tactical font-bold uppercase tracking-wider transition">
+                    <button id="editorModeToggle" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-so2-card border border-so2-border hover:border-so2-gold text-xs sm:text-sm font-tactical font-bold uppercase tracking-wider transition">
                         <span id="editorIcon">🔒</span>
                         <span>Редактор: <span id="editorStateLabel" class="text-slate-400">ВЫКЛ</span></span>
                     </button>
@@ -135,8 +206,8 @@
             </div>
 
             <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pt-1 pb-2 no-scrollbar">
-                <button data-tab="roster" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-lg font-tactical font-bold uppercase tracking-wider text-sm bg-so2-orange text-black transition whitespace-nowrap">
-                    <span>🛡️</span> Состав модерации
+                <button data-tab="roster" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-lg font-tactical font-bold uppercase tracking-wider text-sm bg-so2-gold text-black transition whitespace-nowrap">
+                    <span>🎄</span> Состав модерации
                     <span id="rosterCountBadge" class="px-1.5 py-0.2 rounded bg-black/20 text-xs font-bold">0</span>
                 </button>
                 <button data-tab="interview" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg font-tactical font-bold uppercase tracking-wider text-sm text-slate-300 hover:bg-so2-card transition whitespace-nowrap">
@@ -144,7 +215,7 @@
                     <span class="px-1.5 py-0.2 rounded bg-white/10 text-xs font-bold">31</span>
                 </button>
                 <button data-tab="news" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg font-tactical font-bold uppercase tracking-wider text-sm text-slate-300 hover:bg-so2-card transition whitespace-nowrap">
-                    <span>📢</span> Важные новости
+                    <span>❄️</span> Важные новости
                     <span id="newsCountBadge" class="px-1.5 py-0.2 rounded bg-white/10 text-xs font-bold">0</span>
                 </button>
             </nav>
@@ -152,7 +223,7 @@
     </header>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div id="editorBanner" class="hidden mb-6 p-3.5 rounded-xl bg-gradient-to-r from-so2-orange/20 via-so2-gold/10 to-transparent border border-so2-orange/40 flex flex-wrap items-center justify-between gap-3">
+        <div id="editorBanner" class="hidden mb-6 p-3.5 rounded-xl bg-gradient-to-r from-so2-gold/20 via-red-500/10 to-transparent border border-so2-gold/40 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <span class="text-xl">⚡</span>
                 <div>
@@ -168,9 +239,9 @@
         </div>
 
         <section id="tab-roster" class="tab-content space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-so2-card p-5 rounded-2xl border border-so2-border">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-so2-card p-5 rounded-2xl border border-so2-gold/30">
                 <div>
-                    <h1 class="font-display text-2xl text-white tracking-wide uppercase">Действующий состав штаба</h1>
+                    <h1 class="font-display text-2xl text-white tracking-wide uppercase">Действующий состав штаба ❄️</h1>
                     <p class="text-sm text-slate-400 mt-1">Актуальный список модерации чата «Поиск Напарников / Команды». Обновляется в реальном времени.</p>
                 </div>
                 <button id="openAddStaffModal" class="hidden editor-only tactical-clip px-5 py-3 bg-gradient-to-r from-so2-orange to-so2-gold text-black font-tactical font-bold uppercase tracking-wider text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg shadow-so2-orange/20">
@@ -180,11 +251,11 @@
 
             <div class="flex flex-wrap items-center gap-2">
                 <button data-role-filter="ALL" class="role-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-white text-black transition">Все ранги</button>
-                <button data-role-filter="Куратор модерации" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-so2-gold border border-so2-gold/30 hover:bg-so2-gold/10 transition">★ Куратор (Nameless)</button>
-                <button data-role-filter="Зам. Главного Модератора" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">◆ ЗГМ (Arcane)</button>
-                <button data-role-filter="Старший Модератор" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-fuchsia-400 border border-fuchsia-500/30 hover:bg-fuchsia-500/10 transition">▲ Ст. Модератор (Legendary)</button>
-                <button data-role-filter="Модератор" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-violet-400 border border-violet-500/30 hover:bg-violet-500/10 transition">● Модератор (Epic)</button>
-                <button data-role-filter="Стажёр" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-blue-400 border border-blue-500/30 hover:bg-blue-500/10 transition">▪ Стажёр (Rare)</button>
+                <button data-role-filter="Главный Модератор (ГМ)" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-so2-gold border border-so2-gold/30 hover:bg-so2-gold/10 transition">👑 ГМ (Nameless)</button>
+                <button data-role-filter="Заместитель Главного Модератора (ЗГМ)" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">◆ ЗГМ (Arcane)</button>
+                <button data-role-filter="Куратор модерации" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-fuchsia-400 border border-fuchsia-500/30 hover:bg-fuchsia-500/10 transition">★ Куратор (Legendary)</button>
+                <button data-role-filter="Старший Модератор" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-violet-400 border border-violet-500/30 hover:bg-violet-500/10 transition">▲ Ст. Модератор (Epic)</button>
+                <button data-role-filter="Модератор" class="role-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider bg-so2-card text-blue-400 border border-blue-500/30 hover:bg-blue-500/10 transition">● Модератор (Rare)</button>
             </div>
 
             <div id="staffGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -198,7 +269,7 @@
                         <p class="text-sm text-slate-400 mt-1">Выберите должность кандидата, используйте поиск по ситуациям и отмечайте ответы в чек-листе.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
-                        <button id="toggleHideAnswersBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1b222c] hover:bg-[#232c39] border border-so2-cyan/40 text-so2-cyan text-xs font-tactical font-bold uppercase tracking-wider transition">
+                        <button id="toggleHideAnswersBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1b222c] hover:bg-[#232c39] border border-sky-400/40 text-sky-300 text-xs font-tactical font-bold uppercase tracking-wider transition">
                             <span id="eyeIcon">👁️</span>
                             <span id="hideAnswersText">Режим обзвона: Ответы видны</span>
                         </button>
@@ -211,11 +282,11 @@
                 <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-so2-border">
                     <div class="flex flex-wrap gap-2">
                         <button data-qcat="mod" class="qcat-btn active px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-violet-600 text-white shadow-lg shadow-violet-600/20 transition">Обычный модератор (15)</button>
-                        <button data-qcat="zgm" class="qcat-btn px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-so2-bg text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">Зам. Главного Модератора (8)</button>
+                        <button data-qcat="zgm" class="qcat-btn px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-so2-bg text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">Заместитель Главного Модератора (ЗГМ) (8)</button>
                         <button data-qcat="curator" class="qcat-btn px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-so2-bg text-so2-gold border border-so2-gold/30 hover:bg-so2-gold/10 transition">Куратор модерации (8)</button>
                     </div>
                     <div class="relative w-full md:w-72">
-                        <input type="text" id="questionSearchInput" placeholder="Поиск (напр. голда, ссылка, рейд)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white placeholder-slate-500">
+                        <input type="text" id="questionSearchInput" placeholder="Поиск (напр. голда, ссылка, рейд)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white placeholder-slate-500">
                         <span class="absolute left-3 top-2.5 text-slate-500 text-sm">🔍</span>
                     </div>
                 </div>
@@ -237,17 +308,17 @@
         </section>
     </main>
 
-    <div id="examinerScoreBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[95%] max-w-2xl bg-[#14181f]/95 backdrop-blur-md border border-so2-orange/50 rounded-2xl p-3.5 shadow-2xl shadow-black">
+    <div id="examinerScoreBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[95%] max-w-2xl bg-[#131a24]/95 backdrop-blur-md border border-so2-gold/50 rounded-2xl p-3.5 shadow-2xl shadow-black">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-so2-orange/15 border border-so2-orange/40 flex items-center justify-center font-display text-so2-orange text-lg">
+                <div class="w-10 h-10 rounded-xl bg-so2-gold/15 border border-so2-gold/40 flex items-center justify-center font-display text-so2-gold text-lg">
                     <span id="scorePercent">0%</span>
                 </div>
                 <div>
                     <div class="text-xs font-tactical uppercase tracking-wider text-slate-400">Результат кандидата</div>
                     <div class="text-sm font-bold text-white">
-                        Верно: <span id="scoreCorrect" class="text-emerald-400">0</span> • 
-                        Ошибки: <span id="scoreWrong" class="text-rose-400">0</span> 
+                        Верно: <span id="scoreCorrect" class="text-emerald-400">0</span> •
+                        Ошибки: <span id="scoreWrong" class="text-rose-400">0</span>
                         <span class="text-slate-500 font-normal">(из <span id="scoreTotal">15</span>)</span>
                     </div>
                 </div>
@@ -256,7 +327,6 @@
         </div>
     </div>
 
-    <!-- Staff Modal -->
     <div id="staffModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-so2-card border border-so2-border rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between border-b border-so2-border pb-3">
@@ -267,25 +337,25 @@
                 <input type="hidden" id="staffIdInput">
                 <div>
                     <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Игровой никнейм</label>
-                    <input type="text" id="staffNickInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
+                    <input type="text" id="staffNickInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
                 </div>
                 <div>
                     <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Telegram @username или ID</label>
-                    <input type="text" id="staffTgInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
+                    <input type="text" id="staffTgInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
                 </div>
                 <div>
                     <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Должность / Ранг</label>
-                    <select id="staffRoleInput" class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
-                        <option value="Куратор модерации">Куратор модерации (Nameless)</option>
-                        <option value="Зам. Главного Модератора">Зам. Главного Модератора (Arcane)</option>
-                        <option value="Старший Модератор">Старший Модератор (Legendary)</option>
-                        <option value="Модератор" selected>Модератор (Epic)</option>
-                        <option value="Стажёр">Стажёр (Rare)</option>
+                    <select id="staffRoleInput" class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
+                        <option value="Главный Модератор (ГМ)">Главный Модератор (ГМ) — Nameless</option>
+                        <option value="Заместитель Главного Модератора (ЗГМ)">Заместитель Главного Модератора (ЗГМ) — Arcane</option>
+                        <option value="Куратор модерации">Куратор модерации — Legendary</option>
+                        <option value="Старший Модератор">Старший Модератор — Epic</option>
+                        <option value="Модератор" selected>Модератор — Rare</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Текущий статус</label>
-                    <select id="staffStatusInput" class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
+                    <select id="staffStatusInput" class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
                         <option value="В сети">🟢 В сети</option>
                         <option value="На обзвоне">🎙️ На обзвоне</option>
                         <option value="Отпуск">🟡 Отпуск / Неактив</option>
@@ -295,13 +365,12 @@
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('staffModal')" class="px-4 py-2 rounded-xl bg-so2-bg text-slate-400 hover:text-white text-sm font-medium">Отмена</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-so2-orange text-black font-tactical font-bold uppercase tracking-wider text-sm hover:brightness-110">Сохранить</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-so2-gold text-black font-tactical font-bold uppercase tracking-wider text-sm hover:brightness-110">Сохранить</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- News Modal -->
     <div id="newsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-so2-card border border-so2-border rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between border-b border-so2-border pb-3">
@@ -312,12 +381,12 @@
                 <input type="hidden" id="newsIdInput">
                 <div>
                     <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Заголовок объявления</label>
-                    <input type="text" id="newsTitleInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
+                    <input type="text" id="newsTitleInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Категория важности</label>
-                        <select id="newsTagInput" class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
+                        <select id="newsTagInput" class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
                             <option value="Важно">🔥 Важно</option>
                             <option value="Обновление">⚡ Обновление</option>
                             <option value="Набор">🎯 Набор</option>
@@ -325,22 +394,21 @@
                     </div>
                     <div>
                         <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Автор (Ник / Ранг)</label>
-                        <input type="text" id="newsAuthorInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white">
+                        <input type="text" id="newsAuthorInput" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-tactical uppercase tracking-wider text-slate-400 mb-1">Текст сообщения</label>
-                    <textarea id="newsBodyInput" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-orange focus:outline-none text-sm text-white"></textarea>
+                    <textarea id="newsBodyInput" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('newsModal')" class="px-4 py-2 rounded-xl bg-so2-bg text-slate-400 hover:text-white text-sm font-medium">Отмена</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-so2-orange text-black font-tactical font-bold uppercase tracking-wider text-sm hover:brightness-110">Опубликовать</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-so2-gold text-black font-tactical font-bold uppercase tracking-wider text-sm hover:brightness-110">Опубликовать</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- C4 Modal -->
     <div id="c4Modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-[#12161d] border-2 border-red-500/60 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl shadow-red-900/30">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-mono font-bold">
@@ -350,10 +418,10 @@
             <div class="bg-black border border-red-500/40 rounded-xl py-4 px-3 font-mono text-3xl tracking-[0.35em] text-red-500 font-bold shadow-inner" id="c4Screen">7355608</div>
             <p id="c4Message" class="text-xs text-slate-300 leading-relaxed">
                 Код активации плента <span class="text-so2-gold font-bold">7355608</span> подтверждён.<br>
-                Секретный статус: <span class="text-emerald-400 font-semibold">Вы лучший состав модерации Standoff 2!</span>
+                Секретный статус: <span class="text-emerald-400 font-semibold">С Новым годом, лучший состав модерации Standoff 2!</span>
             </p>
             <div class="flex gap-2 justify-center pt-1">
-                <button id="defuseC4Btn" class="px-4 py-2 rounded-xl bg-so2-cyan text-black font-tactical font-bold uppercase tracking-wider text-xs hover:brightness-110 transition">✂️ Перерезать провод (Defuse)</button>
+                <button id="defuseC4Btn" class="px-4 py-2 rounded-xl bg-sky-400 text-black font-tactical font-bold uppercase tracking-wider text-xs hover:brightness-110 transition">✂️ Перерезать провод (Defuse)</button>
                 <button onclick="closeModal('c4Modal')" class="px-4 py-2 rounded-xl bg-so2-card border border-so2-border text-slate-300 text-xs font-tactical font-bold uppercase">Закрыть</button>
             </div>
         </div>
@@ -365,10 +433,8 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // PIN-код для входа в режим редактора
         const EDITOR_PIN = "7355608";
 
-        // Точный конфиг твоего проекта so2-staff
         const firebaseConfig = {
             apiKey: "AIzaSyDGEXK9iPSs3UQtVf2vBkCLi1MvXCRqA_4",
             authDomain: "so2-staff.firebaseapp.com",
@@ -378,6 +444,21 @@
             appId: "1:772435033759:web:6c6aab1580f0e8d174acaa",
             measurementId: "G-46WHZTEHV"
         };
+
+        const RANK_ORDER = {
+            'Главный Модератор (ГМ)': 1,
+            'Заместитель Главного Модератора (ЗГМ)': 2,
+            'Куратор модерации': 3,
+            'Старший Модератор': 4,
+            'Модератор': 5
+        };
+
+        function normalizeRole(role) {
+            if (!role) return 'Модератор';
+            if (role === 'Зам. Главного Модератора') return 'Заместитель Главного Модератора (ЗГМ)';
+            if (role === 'Стажёр') return 'Модератор';
+            return role;
+        }
 
         const INTERVIEW_DATA = {
             mod: [
@@ -402,43 +483,43 @@
                 { id: 'z2', q: 'В чат зашёл рейд ботов (массовый спам ссылками и 18+ контентом). Алгоритм действий ЗГМ?', a: 'Включить медленный режим (Slowmode) или временно закрыть чат, распределить модераторов на чистку сообщений и массовый бан рейдер-аккаунтов, доложить Куратору.' },
                 { id: 'z3', q: 'Два модератора публично спорят в общем чате о том, кого нужно замутить. Как отреагируете?', a: 'Немедленно перевести диалог в закрытый админ-чат, пресечь публичный конфликт, разобрать ситуацию по логам и вынести устное предупреждение/выговор за нарушение субординации.' },
                 { id: 'z4', q: 'Как вы будете контролировать ежедневную активность и норму наказаний младшего состава?', a: 'Проверка логов бота-модератора в конце дня, ведение таблицы активности, выявление «спящих» модераторов и распределение дежурств по прайм-тайму.' },
-                { id: 'z5', q: 'Кандидат на стажёра хорошо знает правила, но во время обзвона ведёт себя токсично и перебивает. Примете?', a: 'Отказ. Стрессоустойчивость и адекватность — ключевые качества модератора; токсичность в составе разрушает атмосферу чата.' },
+                { id: 'z5', q: 'Кандидат на модератора хорошо знает правила, но во время обзвона ведёт себя токсично и перебивает. Примете?', a: 'Отказ. Стрессоустойчивость и адекватность — ключевые качества модератора; токсичность в составе разрушает атмосферу чата.' },
                 { id: 'z6', q: 'Игрок обвиняет модератора в блате (якобы тот не замутил своего друга за оскорбление). Как проверите?', a: 'Запросить скриншоты/пересланные сообщения со временем, сверить с историей сообщений в чате. Если блат подтвердится — строгий выговор или снятие модератора.' },
                 { id: 'z7', q: 'В каких случаях вы имеете право выдать модератору выговор 1/3 без согласования с Куратором?', a: 'При грубом нарушении регламента (неверные баны, оскорбление участников, игнорирование прямых указаний ЗГМ, неактив без предупреждения).' },
-                { id: 'z8', q: 'Что делать, если вы обнаружили, что один из модераторов пытается слить админ-информацию или чат?', a: 'Мгновенно снять права модератора, заблокировать доступ к админ-ресурсам, сохранить доказательства и передать всю информацию Куратору/Владельцу.' }
+                { id: 'z8', q: 'Что делать, если вы обнаружили, что один из модераторов пытается слить админ-информацию или чат?', a: 'Мгновенно снять права модератора, заблокировать доступ к админ-ресурсам, сохранить доказательства и передать всю информацию ГМ/Куратору.' }
             ],
             curator: [
-                { id: 'c1', q: 'Как выстроите систему отбора и обучения новых модераторов, чтобы снизить текучку кадров?', a: 'Двухэтапный отбор (анкета + голосовой обзвон по кейсам), система наставничества (прикрепление стажёра к Ст. Модератору на 3–5 дней) и чёткие критерии повышения.' },
+                { id: 'c1', q: 'Как выстроите систему отбора и обучения новых модераторов, чтобы снизить текучку кадров?', a: 'Двухэтапный отбор (анкета + голосовой обзвон по кейсам), система наставничества (прикрепление к Старшему Модератору на 3–5 дней) и чёткие критерии повышения.' },
                 { id: 'c2', q: 'В чате участились случаи завуалированного скама при поиске напарников (фейк-турниры). Как измените регламент?', a: 'Ввести отдельный пункт в правила о запрете сторонних турниров без верификации администрации, добавить бан-слова в авто-фильтр бота и выпустить предупреждение в закреп.' },
                 { id: 'c3', q: 'Между ЗГМ и Старшим Модератором возник затяжной конфликт из-за полномочий. Ваше решение?', a: 'Провести совместный разбор в голосовом канале, чётко разграничить зоны ответственности в регламенте штаба, при повторном саботаже — кадровые перестановки.' },
                 { id: 'c4', q: 'По каким метрикам вы оцениваете эффективность работы всего отдела модерации за неделю?', a: 'Скорость реакции на нарушения/жалобы, процент обжалованных (ошибочных) наказаний, отсутствие жалоб от игроков на токсичность в чате, выполнение нормы онлайна.' },
                 { id: 'c5', q: 'Как мотивировать состав модерации, если работа строится преимущественно на энтузиазме?', a: 'Прозрачная карьерная лестница, система поощрений («Лучший модератор недели»), внутриигровые бонусы/розыгрыши среди стаффа и дружеская атмосфера в команде.' },
-                { id: 'c6', q: 'Владелец проекта просит смягчить наказания за флуд в часы пик турниров. Как реализуете?', a: 'Ввести временный «Турнирный режим» в регламенте (увеличение порога флуда с 3 до 5 сообщений), проинструктировать состав и вернуть стандартные правила после ивента.' },
+                { id: 'c6', q: 'ГМ просит смягчить наказания за флуд в часы пик турниров. Как реализуете?', a: 'Ввести временный «Турнирный режим» в регламенте (увеличение порога флуда с 3 до 5 сообщений), проинструктировать состав и вернуть стандартные правила после ивента.' },
                 { id: 'c7', q: 'Ваш ЗГМ перестал справляться с обязанностями из-за личных проблем, но не хочет уходить. Ваши действия?', a: 'Предложить временный отпуск (инактив) с назначением ВрИО ЗГМ из числа лучших Старших Модераторов, чтобы не страдала управляемость состава.' },
                 { id: 'c8', q: 'Главный принцип идеального Куратора модерации в игровом сообществе Standoff 2?', a: 'Справедливость, холодная голова в кризисных ситуациях, защита своих модераторов при правомерных действиях и нулевая терпимость к блату и скаму.' }
             ]
         };
 
         const DEFAULT_STAFF = [
+            { nick: 'HeadModer_SO2', tg: '@so2_gm', role: 'Главный Модератор (ГМ)', status: 'В сети' },
+            { nick: 'Vortex_ZGM', tg: '@vortex_staff', role: 'Заместитель Главного Модератора (ЗГМ)', status: 'На обзвоне' },
             { nick: 'ShadowCurator', tg: '@so2_curator', role: 'Куратор модерации', status: 'В сети' },
-            { nick: 'Vortex_ZGM', tg: '@vortex_staff', role: 'Зам. Главного Модератора', status: 'На обзвоне' },
             { nick: 'KiberKotleta', tg: '@kiber_so2', role: 'Старший Модератор', status: 'В сети' },
-            { nick: 'AwpDragon', tg: '@awp_dragon', role: 'Модератор', status: 'В сети' },
-            { nick: 'RookieAim', tg: '@rookie_aim', role: 'Стажёр', status: 'В сети' }
+            { nick: 'AwpDragon', tg: '@awp_dragon', role: 'Модератор', status: 'В сети' }
         ];
 
         const DEFAULT_NEWS = [
             {
-                title: 'Обновлён регламент наказаний (Версия 2.4)',
+                title: 'Новогодний режим штаба и регламент 2.4',
                 tag: 'Важно',
-                author: 'Куратор модерации',
-                date: '20.12.2026',
-                body: 'Коллеги, обратите внимание на пункт №15: повторная реклама любых ТГ/ТТ каналов после уже выданного мута карается перманентным баном без права на обжалование.'
+                author: 'Главный Модератор (ГМ)',
+                date: '22.12.2026',
+                body: 'Коллеги, с наступающим! Напоминаем про пункт №15: повторная реклама любых ТГ/ТТ каналов после уже выданного мута карается перманентным баном без права на обжалование.'
             },
             {
-                title: 'Открыт набор на пост Стажёра модерации',
+                title: 'Открыт набор на пост Модератора',
                 tag: 'Набор',
-                author: 'ЗГМ',
+                author: 'Заместитель Главного Модератора (ЗГМ)',
                 date: '19.12.2026',
                 body: 'Проводим обзвоны кандидатов ежедневно с 17:00 до 20:00 МСК. Используйте вкладку «База для обзвона» на этом портале для фиксации баллов кандидатов.'
             }
@@ -454,13 +535,107 @@
             scores: {},
             staffList: [],
             newsList: [],
-            dbReady: false
+            dbReady: false,
+            deletingIds: new Set(),
+            musicPlaying: false
         };
+
+        // --- Снежинки ---
+        (function initSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let flakes = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 65; i++) {
+                flakes.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.6 + 1,
+                    vy: Math.random() * 0.9 + 0.35,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    alpha: Math.random() * 0.65 + 0.2
+                });
+            }
+
+            function tick() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const f of flakes) {
+                    f.y += f.vy;
+                    f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+                    if (f.y > canvas.height) { f.y = -6; f.x = Math.random() * canvas.width; }
+                    if (f.x > canvas.width) f.x = 0;
+                    if (f.x < 0) f.x = canvas.width;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(tick);
+            }
+            tick();
+        })();
+
+        // --- Новогодняя мелодия (Tone.js) ---
+        let musicLoop = null;
+        let musicSynth = null;
+        const MELODY = [
+            'E5', 'E5', 'E5', null, 'E5', 'E5', 'E5', null,
+            'E5', 'G5', 'C5', 'D5', 'E5', null, null, null,
+            'F5', 'F5', 'F5', 'F5', 'F5', 'E5', 'E5', 'E5',
+            'E5', 'D5', 'D5', 'E5', 'D5', null, 'G5', null
+        ];
+        let stepIdx = 0;
+
+        async function setMusic(enable) {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (enable) {
+                    await Tone.start();
+                    if (!musicSynth) {
+                        musicSynth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.02, decay: 0.18, sustain: 0.1, release: 0.35 }
+                        }).toDestination();
+                        musicSynth.volume.value = -18;
+                    }
+                    if (!musicLoop) {
+                        musicLoop = setInterval(() => {
+                            if (!state.musicPlaying) return;
+                            const note = MELODY[stepIdx % MELODY.length];
+                            if (note) musicSynth.triggerAttackRelease(note, '8n');
+                            stepIdx++;
+                        }, 340);
+                    }
+                    state.musicPlaying = true;
+                } else {
+                    state.musicPlaying = false;
+                }
+                document.getElementById('musicIcon').textContent = state.musicPlaying ? '🎄' : '🔇';
+                document.getElementById('musicLabel').textContent = state.musicPlaying ? 'Музыка: ВКЛ' : 'Музыка: ВЫКЛ';
+            } catch (e) {}
+        }
+
+        function closeIntro(withMusic) {
+            const intro = document.getElementById('xmasIntro');
+            intro.classList.add('intro-hide');
+            setTimeout(() => intro.remove(), 580);
+            if (withMusic) setMusic(true);
+        }
+
+        document.getElementById('enterWithMusicBtn').addEventListener('click', () => closeIntro(true));
+        document.getElementById('enterSilentBtn').addEventListener('click', () => closeIntro(false));
+        document.getElementById('musicToggleBtn').addEventListener('click', () => setMusic(!state.musicPlaying));
 
         function playTacticalClick(freq = 620, duration = '32n') {
             try {
-                if (typeof Tone !== 'undefined') {
-                    if (Tone.context.state !== 'running') Tone.start();
+                if (typeof Tone !== 'undefined' && Tone.context.state === 'running') {
                     const synth = new Tone.Synth({
                         oscillator: { type: 'triangle' },
                         envelope: { attack: 0.005, decay: 0.05, sustain: 0, release: 0.05 }
@@ -473,8 +648,7 @@
 
         function playBeepC4() {
             try {
-                if (typeof Tone !== 'undefined') {
-                    if (Tone.context.state !== 'running') Tone.start();
+                if (typeof Tone !== 'undefined' && Tone.context.state === 'running') {
                     const synth = new Tone.Oscillator(2400, 'sine').toDestination();
                     synth.volume.value = -16;
                     synth.start();
@@ -486,7 +660,7 @@
         window.showToast = function(title, message, type = 'info') {
             const container = document.getElementById('toastContainer');
             const colors = {
-                info: 'border-so2-cyan/50 bg-[#14181f] text-white',
+                info: 'border-sky-400/50 bg-[#131a24] text-white',
                 gold: 'border-so2-gold bg-[#1c1810] text-so2-gold',
                 danger: 'border-red-500 bg-[#1f1215] text-red-200',
                 success: 'border-emerald-500 bg-[#101f18] text-emerald-200'
@@ -495,15 +669,10 @@
             el.className = `pointer-events-auto p-3.5 rounded-xl border ${colors[type] || colors.info} shadow-2xl backdrop-blur-md transition-all duration-300`;
             el.innerHTML = `<div class="font-tactical font-bold uppercase tracking-wider text-xs mb-0.5">${title}</div><div class="text-xs opacity-90 leading-snug">${message}</div>`;
             container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                setTimeout(() => el.remove(), 300);
-            }, 3800);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3800);
         };
 
-        window.closeModal = function(id) {
-            document.getElementById(id).classList.add('hidden');
-        };
+        window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
 
         let db = null;
 
@@ -513,7 +682,6 @@
                 db = getFirestore(app);
                 setupRealtimeListeners();
             } catch (err) {
-                console.error('Firebase init error:', err);
                 fallbackLocal('Ошибка инициализации Firebase');
             }
         }
@@ -532,65 +700,37 @@
             const staffCol = collection(db, 'staff_roster');
             const newsCol = collection(db, 'staff_news');
 
-            onSnapshot(staffCol, async (snapshot) => {
+            onSnapshot(staffCol, (snapshot) => {
                 state.dbReady = true;
                 document.getElementById('syncStatusText').textContent = 'LIVE SYNC';
                 document.getElementById('syncDot').classList.remove('bg-amber-400');
                 document.getElementById('syncDot').classList.add('bg-emerald-400');
 
-                if (snapshot.empty && !localStorage.getItem('so2_seeded_v2')) {
-                    localStorage.setItem('so2_seeded_v2', '1');
-                    for (const member of DEFAULT_STAFF) {
-                        await addDoc(staffCol, { ...member, createdAt: Date.now() });
-                    }
-                    return;
-                }
-
                 const items = [];
-                snapshot.forEach(docSnap => items.push({ id: docSnap.id, ...docSnap.data() }));
-
-                const rankOrder = {
-                    'Куратор модерации': 1,
-                    'Зам. Главного Модератора': 2,
-                    'Старший Модератор': 3,
-                    'Модератор': 4,
-                    'Стажёр': 5
-                };
-                items.sort((a, b) => (rankOrder[a.role] || 99) - (rankOrder[b.role] || 99));
-
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    items.push({ id: docSnap.id, ...data, role: normalizeRole(data.role) });
+                });
+                items.sort((a, b) => (RANK_ORDER[a.role] || 99) - (RANK_ORDER[b.role] || 99));
                 state.staffList = items;
                 renderStaff();
-            }, (error) => {
-                console.error('Firestore staff error:', error);
-                fallbackLocal('Firestore отклонил запрос: ' + error.code);
-            });
+            }, (error) => fallbackLocal('Firestore отклонил запрос: ' + error.code));
 
-            onSnapshot(newsCol, async (snapshot) => {
-                if (snapshot.empty && !localStorage.getItem('so2_news_seeded_v2')) {
-                    localStorage.setItem('so2_news_seeded_v2', '1');
-                    for (const n of DEFAULT_NEWS) {
-                        await addDoc(newsCol, { ...n, createdAt: Date.now() });
-                    }
-                    return;
-                }
-
+            onSnapshot(newsCol, (snapshot) => {
                 const items = [];
                 snapshot.forEach(docSnap => items.push({ id: docSnap.id, ...docSnap.data() }));
                 items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
                 state.newsList = items;
                 renderNews();
-            }, (error) => {
-                console.error('Firestore news error:', error);
             });
         }
 
         function getRarityConfig(role) {
             switch (role) {
-                case 'Куратор модерации': return { cls: 'rarity-nameless', badge: 'bg-so2-gold/15 text-so2-gold border-so2-gold/40', rarityName: 'NAMELESS' };
-                case 'Зам. Главного Модератора': return { cls: 'rarity-arcane', badge: 'bg-rose-500/15 text-rose-400 border-rose-500/40', rarityName: 'ARCANE' };
-                case 'Старший Модератор': return { cls: 'rarity-legendary', badge: 'bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/40', rarityName: 'LEGENDARY' };
-                case 'Модератор': return { cls: 'rarity-epic', badge: 'bg-violet-500/15 text-violet-400 border-violet-500/40', rarityName: 'EPIC' };
+                case 'Главный Модератор (ГМ)': return { cls: 'rarity-nameless', badge: 'bg-so2-gold/15 text-so2-gold border-so2-gold/40', rarityName: 'NAMELESS' };
+                case 'Заместитель Главного Модератора (ЗГМ)': return { cls: 'rarity-arcane', badge: 'bg-rose-500/15 text-rose-400 border-rose-500/40', rarityName: 'ARCANE' };
+                case 'Куратор модерации': return { cls: 'rarity-legendary', badge: 'bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/40', rarityName: 'LEGENDARY' };
+                case 'Старший Модератор': return { cls: 'rarity-epic', badge: 'bg-violet-500/15 text-violet-400 border-violet-500/40', rarityName: 'EPIC' };
                 default: return { cls: 'rarity-rare', badge: 'bg-blue-500/15 text-blue-400 border-blue-500/40', rarityName: 'RARE' };
             }
         }
@@ -598,10 +738,7 @@
         function renderStaff() {
             const grid = document.getElementById('staffGrid');
             document.getElementById('rosterCountBadge').textContent = state.staffList.length;
-
-            const filtered = state.roleFilter === 'ALL'
-                ? state.staffList
-                : state.staffList.filter(m => m.role === state.roleFilter);
+            const filtered = state.roleFilter === 'ALL' ? state.staffList : state.staffList.filter(m => m.role === state.roleFilter);
 
             if (filtered.length === 0) {
                 grid.innerHTML = `<div class="col-span-full bg-so2-card/60 border border-dashed border-so2-border rounded-2xl p-8 text-center text-slate-400">В выбранной категории пока нет модераторов.</div>`;
@@ -611,7 +748,7 @@
             grid.innerHTML = filtered.map(member => {
                 const rarity = getRarityConfig(member.role);
                 const statusColor = member.status.includes('В сети') ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
-                    : member.status.includes('На обзвоне') ? 'text-so2-cyan bg-cyan-500/10 border-cyan-500/30'
+                    : member.status.includes('На обзвоне') ? 'text-sky-300 bg-sky-500/10 border-sky-500/30'
                     : member.status.includes('Выговор') ? 'text-rose-400 bg-rose-500/10 border-rose-500/30'
                     : 'text-amber-400 bg-amber-500/10 border-amber-500/30';
 
@@ -629,7 +766,7 @@
                             <span class="px-2.5 py-1 rounded-lg border text-[11px] font-medium whitespace-nowrap ${statusColor}">${escapeHtml(member.status)}</span>
                         </div>
                         <div class="editor-only ${state.editorMode ? 'flex' : 'hidden'} items-center justify-end gap-2 pt-2 border-t border-so2-border/70">
-                            <button onclick="editStaffMember('${member.id}')" class="px-3 py-1 rounded-lg bg-so2-bg hover:bg-slate-800 text-xs text-so2-cyan font-medium transition">✏️ Изменить</button>
+                            <button onclick="editStaffMember('${member.id}')" class="px-3 py-1 rounded-lg bg-so2-bg hover:bg-slate-800 text-xs text-sky-300 font-medium transition">✏️ Изменить</button>
                             <button onclick="deleteStaffMember('${member.id}')" class="px-3 py-1 rounded-lg bg-so2-bg hover:bg-red-950/60 text-xs text-rose-400 font-medium transition">🗑️ Удалить</button>
                         </div>
                     </div>
@@ -641,6 +778,7 @@
             document.getElementById('staffModalTitle').textContent = 'Добавить в состав';
             document.getElementById('staffForm').reset();
             document.getElementById('staffIdInput').value = '';
+            document.getElementById('staffRoleInput').value = 'Модератор';
             document.getElementById('staffModal').classList.remove('hidden');
         });
 
@@ -651,20 +789,27 @@
             document.getElementById('staffIdInput').value = member.id;
             document.getElementById('staffNickInput').value = member.nick;
             document.getElementById('staffTgInput').value = member.tg;
-            document.getElementById('staffRoleInput').value = member.role;
+            document.getElementById('staffRoleInput').value = normalizeRole(member.role);
             document.getElementById('staffStatusInput').value = member.status;
             document.getElementById('staffModal').classList.remove('hidden');
         };
 
         window.deleteStaffMember = async function(id) {
+            if (state.deletingIds.has(id)) return;
+            state.deletingIds.add(id);
             try {
                 if (db && state.dbReady && !id.startsWith('local_')) {
                     await deleteDoc(doc(db, 'staff_roster', id));
+                } else {
+                    state.staffList = state.staffList.filter(m => m.id !== id);
+                    renderStaff();
                 }
                 playTacticalClick(320);
                 showToast('Состав обновлён', 'Участник удалён из штаба.', 'info');
             } catch (err) {
                 showToast('Ошибка', 'Не удалось удалить запись.', 'danger');
+            } finally {
+                state.deletingIds.delete(id);
             }
         };
 
@@ -678,15 +823,11 @@
                 status: document.getElementById('staffStatusInput').value,
                 updatedAt: Date.now()
             };
-
             try {
                 if (db && state.dbReady) {
                     const staffCol = collection(db, 'staff_roster');
-                    if (id && !id.startsWith('local_')) {
-                        await updateDoc(doc(db, 'staff_roster', id), payload);
-                    } else {
-                        await addDoc(staffCol, { ...payload, createdAt: Date.now() });
-                    }
+                    if (id && !id.startsWith('local_')) await updateDoc(doc(db, 'staff_roster', id), payload);
+                    else await addDoc(staffCol, { ...payload, createdAt: Date.now() });
                 }
                 closeModal('staffModal');
                 playTacticalClick(780);
@@ -699,17 +840,14 @@
         function renderNews() {
             const feed = document.getElementById('newsFeed');
             document.getElementById('newsCountBadge').textContent = state.newsList.length;
-
             if (state.newsList.length === 0) {
                 feed.innerHTML = `<div class="bg-so2-card border border-dashed border-so2-border rounded-2xl p-8 text-center text-slate-400">Новостей пока нет.</div>`;
                 return;
             }
-
             feed.innerHTML = state.newsList.map(item => {
                 const tagStyle = item.tag === 'Важно' ? 'bg-rose-500/15 text-rose-400 border-rose-500/40'
                     : item.tag === 'Набор' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40'
-                    : 'bg-so2-cyan/15 text-so2-cyan border-so2-cyan/40';
-
+                    : 'bg-sky-500/15 text-sky-300 border-sky-500/40';
                 return `
                     <article class="bg-so2-card border border-so2-border rounded-2xl p-5 space-y-3 hover:border-slate-700 transition">
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -720,7 +858,7 @@
                                 <span class="text-xs text-so2-gold font-medium">${escapeHtml(item.author)}</span>
                             </div>
                             <div class="editor-only ${state.editorMode ? 'flex' : 'hidden'} items-center gap-2">
-                                <button onclick="editNewsItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-so2-bg hover:bg-slate-800 text-xs text-so2-cyan transition">✏️ Изменить</button>
+                                <button onclick="editNewsItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-so2-bg hover:bg-slate-800 text-xs text-sky-300 transition">✏️ Изменить</button>
                                 <button onclick="deleteNewsItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-so2-bg hover:bg-red-950/60 text-xs text-rose-400 transition">🗑️ Удалить</button>
                             </div>
                         </div>
@@ -751,14 +889,17 @@
         };
 
         window.deleteNewsItem = async function(id) {
+            if (state.deletingIds.has(id)) return;
+            state.deletingIds.add(id);
             try {
-                if (db && state.dbReady && !id.startsWith('news_')) {
-                    await deleteDoc(doc(db, 'staff_news', id));
-                }
+                if (db && state.dbReady && !id.startsWith('news_')) await deleteDoc(doc(db, 'staff_news', id));
+                else { state.newsList = state.newsList.filter(n => n.id !== id); renderNews(); }
                 playTacticalClick(320);
                 showToast('Новость удалена', 'Лента обновлена для всех участников.', 'info');
             } catch (err) {
                 showToast('Ошибка', 'Не удалось удалить новость.', 'danger');
+            } finally {
+                state.deletingIds.delete(id);
             }
         };
 
@@ -772,15 +913,11 @@
                 body: document.getElementById('newsBodyInput').value.trim(),
                 date: new Date().toLocaleDateString('ru-RU')
             };
-
             try {
                 if (db && state.dbReady) {
                     const newsCol = collection(db, 'staff_news');
-                    if (id && !id.startsWith('news_')) {
-                        await updateDoc(doc(db, 'staff_news', id), payload);
-                    } else {
-                        await addDoc(newsCol, { ...payload, createdAt: Date.now() });
-                    }
+                    if (id && !id.startsWith('news_')) await updateDoc(doc(db, 'staff_news', id), payload);
+                    else await addDoc(newsCol, { ...payload, createdAt: Date.now() });
                 }
                 closeModal('newsModal');
                 playTacticalClick(820);
@@ -820,7 +957,7 @@
                                         <span class="text-xs font-tactical uppercase tracking-wider text-slate-400">👉 Ответ:</span>
                                         <span class="text-sm font-bold ${answerColor}">${escapeHtml(item.a)}</span>
                                     </div>
-                                    ${state.hideAnswers ? '<span class="ml-2 text-[11px] text-so2-cyan font-tactical uppercase tracking-wider">(нажмите, чтобы открыть)</span>' : ''}
+                                    ${state.hideAnswers ? '<span class="ml-2 text-[11px] text-sky-300 font-tactical uppercase tracking-wider">(нажмите, чтобы открыть)</span>' : ''}
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
@@ -857,7 +994,7 @@
             const verdict = document.getElementById('verdictBadge');
             if (correct + wrong === 0) { verdict.className = 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-tactical font-bold uppercase tracking-wider'; verdict.textContent = 'Ожидание ответов...'; }
             else if (pct >= 80) { verdict.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-tactical font-bold uppercase tracking-wider'; verdict.textContent = '🔥 Проходной балл (Принят)'; }
-            else if (pct >= 60) { verdict.className = 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-tactical font-bold uppercase tracking-wider'; verdict.textContent = '⚠️ На усмотрение ЗГМ'; }
+            else if (pct >= 60) { verdict.className = 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-tactical font-bold uppercase tracking-wider'; verdict.textContent = '⚠️ На усмотрении проводящего'; }
             else { verdict.className = 'px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-400 text-xs font-tactical font-bold uppercase tracking-wider'; verdict.textContent = '❌ Не сдал (Пересдача)'; }
         }
 
@@ -866,8 +1003,8 @@
                 const target = btn.dataset.tab;
                 state.activeTab = target;
                 playTacticalClick(600);
-                document.querySelectorAll('.nav-tab').forEach(b => { b.classList.remove('active', 'bg-so2-orange', 'text-black'); b.classList.add('text-slate-300', 'hover:bg-so2-card'); });
-                btn.classList.add('active', 'bg-so2-orange', 'text-black');
+                document.querySelectorAll('.nav-tab').forEach(b => { b.classList.remove('active', 'bg-so2-gold', 'text-black'); b.classList.add('text-slate-300', 'hover:bg-so2-card'); });
+                btn.classList.add('active', 'bg-so2-gold', 'text-black');
                 btn.classList.remove('text-slate-300', 'hover:bg-so2-card');
                 document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
                 document.getElementById('tab-' + target).classList.remove('hidden');
@@ -941,6 +1078,7 @@
         });
 
         document.getElementById('seedDefaultsBtn').addEventListener('click', async () => {
+            if (!confirm('Добавить шаблонные карточки поверх текущего состава?')) return;
             if (db && state.dbReady) {
                 const staffCol = collection(db, 'staff_roster');
                 for (const m of DEFAULT_STAFF) await addDoc(staffCol, { ...m, createdAt: Date.now() });
@@ -952,7 +1090,7 @@
             const svg = document.getElementById('karambitSvg');
             svg.classList.remove('animate-inspect'); void svg.offsetWidth; svg.classList.add('animate-inspect');
             playTacticalClick(960, '16n');
-            showToast('★ Karambit "Gold"', 'Осмотр оружия: лезвие блестит, порядок в чате обеспечен!', 'gold');
+            showToast('★ Karambit "Santa Gold"', 'Осмотр оружия: лезвие блестит, порядок в чате обеспечен!', 'gold');
         });
 
         document.getElementById('goldBegBtn').addEventListener('click', () => {
@@ -964,15 +1102,15 @@
             playBeepC4();
             document.getElementById('c4Screen').textContent = '7355608';
             document.getElementById('c4Screen').className = 'bg-black border border-red-500/40 rounded-xl py-4 px-3 font-mono text-3xl tracking-[0.35em] text-red-500 font-bold shadow-inner';
-            document.getElementById('c4Message').innerHTML = 'Код активации плента <span class="text-so2-gold font-bold">7355608</span> подтверждён.<br>Секретный статус: <span class="text-emerald-400 font-semibold">Вы лучший состав модерации Standoff 2!</span>';
+            document.getElementById('c4Message').innerHTML = 'Код активации плента <span class="text-so2-gold font-bold">7355608</span> подтверждён.<br>Секретный статус: <span class="text-emerald-400 font-semibold">С Новым годом, лучший состав модерации Standoff 2!</span>';
             document.getElementById('c4Modal').classList.remove('hidden');
         });
 
         document.getElementById('defuseC4Btn').addEventListener('click', () => {
             playTacticalClick(1040, '16n');
             document.getElementById('c4Screen').textContent = 'DEFUSED';
-            document.getElementById('c4Screen').className = 'bg-black border border-so2-cyan/50 rounded-xl py-4 px-3 font-mono text-3xl tracking-[0.2em] text-so2-cyan font-bold shadow-inner';
-            document.getElementById('c4Message').innerHTML = '<span class="text-so2-cyan font-bold">Bomb has been defused!</span><br>Counter-Terrorists Win • Чат под надёжной защитой.';
+            document.getElementById('c4Screen').className = 'bg-black border border-sky-400/50 rounded-xl py-4 px-3 font-mono text-3xl tracking-[0.2em] text-sky-300 font-bold shadow-inner';
+            document.getElementById('c4Message').innerHTML = '<span class="text-sky-300 font-bold">Bomb has been defused!</span><br>Counter-Terrorists Win • Чат под надёжной защитой.';
         });
 
         function escapeHtml(str) {
