@@ -123,7 +123,6 @@
 
     <canvas id="snowCanvas"></canvas>
 
-    <!-- Новогоднее интро при входе -->
     <div id="xmasIntro" class="fixed inset-0 z-[60] bg-[#070b12]/95 backdrop-blur-md flex items-center justify-center p-6">
         <div class="max-w-md w-full bg-so2-card border border-so2-gold/40 rounded-3xl p-7 text-center space-y-5 shadow-2xl shadow-so2-gold/10">
             <div class="text-4xl">🎄❄️🎅</div>
@@ -211,8 +210,8 @@
                     <span id="rosterCountBadge" class="px-1.5 py-0.2 rounded bg-black/20 text-xs font-bold">0</span>
                 </button>
                 <button data-tab="interview" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg font-tactical font-bold uppercase tracking-wider text-sm text-slate-300 hover:bg-so2-card transition whitespace-nowrap">
-                    <span>🎙️</span> База для обзвона
-                    <span class="px-1.5 py-0.2 rounded bg-white/10 text-xs font-bold">31</span>
+                    <span>🎙️</span> Обзвон на модератора
+                    <span id="interviewCountBadge" class="px-1.5 py-0.2 rounded bg-white/10 text-xs font-bold">0</span>
                 </button>
                 <button data-tab="news" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg font-tactical font-bold uppercase tracking-wider text-sm text-slate-300 hover:bg-so2-card transition whitespace-nowrap">
                     <span>❄️</span> Важные новости
@@ -265,13 +264,16 @@
             <div class="bg-so2-card p-5 rounded-2xl border border-so2-border space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                        <h1 class="font-display text-2xl text-white tracking-wide uppercase">Регламент и вопросы для обзвона</h1>
-                        <p class="text-sm text-slate-400 mt-1">Выберите должность кандидата, используйте поиск по ситуациям и отмечайте ответы в чек-листе.</p>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-so2-gold/15 border border-so2-gold/40 text-so2-gold text-xs font-tactical font-bold uppercase tracking-wider mb-1.5">
+                            ТОЛЬКО: На пост модератора обзвон
+                        </div>
+                        <h1 class="font-display text-2xl text-white tracking-wide uppercase">Тест по регламенту чата и модерации</h1>
+                        <p class="text-sm text-slate-400 mt-1">У каждого вопроса 3 разных варианта. Выберите ответ кандидата — система сама проверит и обновит счёт.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <button id="toggleHideAnswersBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1b222c] hover:bg-[#232c39] border border-sky-400/40 text-sky-300 text-xs font-tactical font-bold uppercase tracking-wider transition">
                             <span id="eyeIcon">👁️</span>
-                            <span id="hideAnswersText">Режим обзвона: Ответы видны</span>
+                            <span id="hideAnswersText">Подсказки: Видны</span>
                         </button>
                         <button id="resetScoreBtn" class="px-3.5 py-2.5 rounded-xl bg-so2-bg hover:bg-red-950/40 border border-so2-border hover:border-red-500/40 text-xs font-tactical font-bold uppercase tracking-wider text-slate-400 hover:text-red-400 transition">
                             Сбросить счёт
@@ -279,14 +281,9 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-so2-border">
-                    <div class="flex flex-wrap gap-2">
-                        <button data-qcat="mod" class="qcat-btn active px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-violet-600 text-white shadow-lg shadow-violet-600/20 transition">Обычный модератор (15)</button>
-                        <button data-qcat="zgm" class="qcat-btn px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-so2-bg text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition">Заместитель Главного Модератора (ЗГМ) (8)</button>
-                        <button data-qcat="curator" class="qcat-btn px-4 py-2 rounded-xl text-xs font-tactical font-bold uppercase tracking-wider bg-so2-bg text-so2-gold border border-so2-gold/30 hover:bg-so2-gold/10 transition">Куратор модерации (8)</button>
-                    </div>
-                    <div class="relative w-full md:w-72">
-                        <input type="text" id="questionSearchInput" placeholder="Поиск (напр. голда, ссылка, рейд)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white placeholder-slate-500">
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-so2-border">
+                    <div class="relative w-full md:w-96">
+                        <input type="text" id="questionSearchInput" placeholder="Поиск по пункту правил или ситуации..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-so2-bg border border-so2-border focus:border-so2-gold focus:outline-none text-sm text-white placeholder-slate-500">
                         <span class="absolute left-3 top-2.5 text-slate-500 text-sm">🔍</span>
                     </div>
                 </div>
@@ -319,7 +316,7 @@
                     <div class="text-sm font-bold text-white">
                         Верно: <span id="scoreCorrect" class="text-emerald-400">0</span> •
                         Ошибки: <span id="scoreWrong" class="text-rose-400">0</span>
-                        <span class="text-slate-500 font-normal">(из <span id="scoreTotal">15</span>)</span>
+                        <span class="text-slate-500 font-normal">(из <span id="scoreTotal">0</span>)</span>
                     </div>
                 </div>
             </div>
@@ -460,45 +457,207 @@
             return role;
         }
 
-        const INTERVIEW_DATA = {
-            mod: [
-                { id: 'm1', q: 'Игрок пишет: «Ты ноль, иди отсюда»', a: 'Мут 30–60 минут' },
-                { id: 'm2', q: 'Пользователь отправляет ссылку на TikTok/Telegram канал', a: 'Мут 120 минут (повтор — бан)' },
-                { id: 'm3', q: 'Общение не на русском языке', a: 'Мут 30–60 минут' },
-                { id: 'm4', q: 'Оскорбление нации / обсуждение политики с агрессией', a: 'Мут 180 минут' },
-                { id: 'm5', q: 'Флуд (много сообщений подряд)', a: 'Мут 30 минут' },
-                { id: 'm6', q: '«Куплю/продам аккаунт, скины, валюту»', a: 'Бан' },
-                { id: 'm7', q: 'Отправка эротических материалов', a: 'Мут 180 минут (повтор — бан)' },
-                { id: 'm8', q: 'Оскорбление администрации', a: 'Мут 180 минут' },
-                { id: 'm9', q: 'Попрошайничество («дайте голду»)', a: 'Мут 30 минут' },
-                { id: 'm10', q: 'Мошенничество / скам', a: 'Бан' },
-                { id: 'm11', q: 'Спам эмодзи/стикерами', a: 'Мут 30 минут' },
-                { id: 'm12', q: 'Оскорбительный ник или аватарка', a: 'Предупреждение → если не исправит — бан' },
-                { id: 'm13', q: 'Многократные нарушения', a: 'Бан на 5 дней' },
-                { id: 'm14', q: 'Попытка обмана администрации', a: 'Бан' },
-                { id: 'm15', q: 'Повторная реклама после наказания', a: 'Бан без права на обжалование' }
-            ],
-            zgm: [
-                { id: 'z1', q: 'Модератор выдал мут на 180 минут за обычный флуд, а игрок подал апелляцию. Ваши действия?', a: 'Снять некорректное наказание или перевыдать по регламенту (30 мин), провести беседу с модератором и зафиксировать ошибку в отчёте.' },
-                { id: 'z2', q: 'В чат зашёл рейд ботов (массовый спам ссылками и 18+ контентом). Алгоритм действий ЗГМ?', a: 'Включить медленный режим (Slowmode) или временно закрыть чат, распределить модераторов на чистку сообщений и массовый бан рейдер-аккаунтов, доложить Куратору.' },
-                { id: 'z3', q: 'Два модератора публично спорят в общем чате о том, кого нужно замутить. Как отреагируете?', a: 'Немедленно перевести диалог в закрытый админ-чат, пресечь публичный конфликт, разобрать ситуацию по логам и вынести устное предупреждение/выговор за нарушение субординации.' },
-                { id: 'z4', q: 'Как вы будете контролировать ежедневную активность и норму наказаний младшего состава?', a: 'Проверка логов бота-модератора в конце дня, ведение таблицы активности, выявление «спящих» модераторов и распределение дежурств по прайм-тайму.' },
-                { id: 'z5', q: 'Кандидат на модератора хорошо знает правила, но во время обзвона ведёт себя токсично и перебивает. Примете?', a: 'Отказ. Стрессоустойчивость и адекватность — ключевые качества модератора; токсичность в составе разрушает атмосферу чата.' },
-                { id: 'z6', q: 'Игрок обвиняет модератора в блате (якобы тот не замутил своего друга за оскорбление). Как проверите?', a: 'Запросить скриншоты/пересланные сообщения со временем, сверить с историей сообщений в чате. Если блат подтвердится — строгий выговор или снятие модератора.' },
-                { id: 'z7', q: 'В каких случаях вы имеете право выдать модератору выговор 1/3 без согласования с Куратором?', a: 'При грубом нарушении регламента (неверные баны, оскорбление участников, игнорирование прямых указаний ЗГМ, неактив без предупреждения).' },
-                { id: 'z8', q: 'Что делать, если вы обнаружили, что один из модераторов пытается слить админ-информацию или чат?', a: 'Мгновенно снять права модератора, заблокировать доступ к админ-ресурсам, сохранить доказательства и передать всю информацию ГМ/Куратору.' }
-            ],
-            curator: [
-                { id: 'c1', q: 'Как выстроите систему отбора и обучения новых модераторов, чтобы снизить текучку кадров?', a: 'Двухэтапный отбор (анкета + голосовой обзвон по кейсам), система наставничества (прикрепление к Старшему Модератору на 3–5 дней) и чёткие критерии повышения.' },
-                { id: 'c2', q: 'В чате участились случаи завуалированного скама при поиске напарников (фейк-турниры). Как измените регламент?', a: 'Ввести отдельный пункт в правила о запрете сторонних турниров без верификации администрации, добавить бан-слова в авто-фильтр бота и выпустить предупреждение в закреп.' },
-                { id: 'c3', q: 'Между ЗГМ и Старшим Модератором возник затяжной конфликт из-за полномочий. Ваше решение?', a: 'Провести совместный разбор в голосовом канале, чётко разграничить зоны ответственности в регламенте штаба, при повторном саботаже — кадровые перестановки.' },
-                { id: 'c4', q: 'По каким метрикам вы оцениваете эффективность работы всего отдела модерации за неделю?', a: 'Скорость реакции на нарушения/жалобы, процент обжалованных (ошибочных) наказаний, отсутствие жалоб от игроков на токсичность в чате, выполнение нормы онлайна.' },
-                { id: 'c5', q: 'Как мотивировать состав модерации, если работа строится преимущественно на энтузиазме?', a: 'Прозрачная карьерная лестница, система поощрений («Лучший модератор недели»), внутриигровые бонусы/розыгрыши среди стаффа и дружеская атмосфера в команде.' },
-                { id: 'c6', q: 'ГМ просит смягчить наказания за флуд в часы пик турниров. Как реализуете?', a: 'Ввести временный «Турнирный режим» в регламенте (увеличение порога флуда с 3 до 5 сообщений), проинструктировать состав и вернуть стандартные правила после ивента.' },
-                { id: 'c7', q: 'Ваш ЗГМ перестал справляться с обязанностями из-за личных проблем, но не хочет уходить. Ваши действия?', a: 'Предложить временный отпуск (инактив) с назначением ВрИО ЗГМ из числа лучших Старших Модераторов, чтобы не страдала управляемость состава.' },
-                { id: 'c8', q: 'Главный принцип идеального Куратора модерации в игровом сообществе Standoff 2?', a: 'Справедливость, холодная голова в кризисных ситуациях, защита своих модераторов при правомерных действиях и нулевая терпимость к блату и скаму.' }
-            ]
-        };
+        // ТОЛЬКО: На пост модератора обзвон (по 3 разных варианта на каждый вопрос)
+        const MOD_INTERVIEW_QUESTIONS = [
+            {
+                id: 'q1',
+                rule: 'П. 1.1',
+                q: 'Оскорбление игроков, буллинг или провокация на конфликт — какое наказание?',
+                options: [
+                    'Мут 30 или 60 минут',
+                    'Бан на 5 дней',
+                    'Предупреждение без мута'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q2',
+                rule: 'П. 1.2',
+                q: 'Игрок оскорбил администрацию чата. Ваши действия?',
+                options: [
+                    'Мут 30 минут',
+                    'Мут 180 минут',
+                    'Беседа в ЛС'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q3',
+                rule: 'П. 1.3',
+                q: 'Оскорбления/притеснения по родителям, нации, религии или агрессивная политика:',
+                options: [
+                    'Мут 180 минут',
+                    'Мут 60 минут',
+                    'Мут 120 минут'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q4',
+                rule: 'П. 1.4',
+                q: 'Первая реклама ТТ/ТГК или клана в чате:',
+                options: [
+                    'Бан без права на обжалование',
+                    'Мут 120 минут',
+                    'Мут 30 минут'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q5',
+                rule: 'П. 1.4',
+                q: 'Повторная реклама ТТ/ТГК или клана после наказания:',
+                options: [
+                    'Мут 180 минут',
+                    'Бан на 5 дней',
+                    'Бан без права на обжалование'
+                ],
+                correct: 2
+            },
+            {
+                id: 'q6',
+                rule: 'П. 1.4',
+                q: 'Что запрещено указывать в тексте при наборе в клан?',
+                options: [
+                    'Тег клана, изображение, критерии и контактное лицо',
+                    'Название игры и регион сервера',
+                    'Время прайм-тайма'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q7',
+                rule: 'П. 1.5',
+                q: 'Общение не на русском языке:',
+                options: [
+                    'Мут 120 минут',
+                    'Мут 30 или 60 минут',
+                    'Бан'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q8',
+                rule: 'П. 1.6',
+                q: 'Флуд или спам (в том числе командами бота):',
+                options: [
+                    'Мут 30 минут',
+                    'Мут 180 минут',
+                    'Бан на 5 дней'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q9',
+                rule: 'П. 1.7',
+                q: 'Материалы эротического/непристойного характера при первом нарушении:',
+                options: [
+                    'Мут 60 минут',
+                    'Мут 180 минут',
+                    'Перманентный бан'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q10',
+                rule: 'П. 1.8',
+                q: 'Попрошайничество («дайте голду»):',
+                options: [
+                    'Бан',
+                    'Мут 30 минут',
+                    'Мут 120 минут'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q11',
+                rule: 'П. 1.9 / 1.11',
+                q: 'Мошенничество, скам или попытка обмана руководства чата:',
+                options: [
+                    'Мут 180 минут',
+                    'Бан',
+                    'Предупреждение'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q12',
+                rule: 'П. 1.10',
+                q: 'Спам эмодзи, смайликами или стикерами:',
+                options: [
+                    'Мут 30 минут',
+                    'Мут 120 минут',
+                    'Бан на 5 дней'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q13',
+                rule: 'П. 1.12',
+                q: 'Аватарка или никнейм, нарушающие правила чата:',
+                options: [
+                    'Сразу бан без предупреждения',
+                    'Предупреждение, если не исправится — бан',
+                    'Мут 180 минут'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q14',
+                rule: 'П. 1.13',
+                q: 'Многократное нарушение правил чата:',
+                options: [
+                    'Бан на 5 дней',
+                    'Мут 60 минут',
+                    'Снятие роли'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q15',
+                rule: 'Мод 1.2',
+                q: 'На какие действия имеют право модераторы 1 lvl?',
+                options: [
+                    'Только на мут',
+                    'На мут и бан',
+                    'На мут, бан и ЧСЧ'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q16',
+                rule: 'Мод 3.6 / 3.9',
+                q: 'Блат в любой форме или самовольное изменение наказаний/сроков:',
+                options: [
+                    'Выговор или снятие',
+                    'Только устное замечание',
+                    'Ничего, если друг просит'
+                ],
+                correct: 0
+            },
+            {
+                id: 'q17',
+                rule: 'Мод 4.1–4.3',
+                q: 'Попытка слива чата, выдача себя за руководство или сговор с нарушителями:',
+                options: [
+                    'Выговор',
+                    'Снятие + ЧСЧ',
+                    'Мут 180 минут'
+                ],
+                correct: 1
+            },
+            {
+                id: 'q18',
+                rule: 'Мод 4.4',
+                q: 'Использование роли модератора в личных целях (флирт, давление, манипуляции):',
+                options: [
+                    'Наказание на усмотрение руководства',
+                    'Автоматический мут 30 минут',
+                    'Разрешено при 0 выговоров'
+                ],
+                correct: 0
+            }
+        ];
 
         const DEFAULT_STAFF = [
             { nick: 'HeadModer_SO2', tg: '@so2_gm', role: 'Главный Модератор (ГМ)', status: 'В сети' },
@@ -513,15 +672,15 @@
                 title: 'Новогодний режим штаба и регламент 2.4',
                 tag: 'Важно',
                 author: 'Главный Модератор (ГМ)',
-                date: '22.12.2026',
-                body: 'Коллеги, с наступающим! Напоминаем про пункт №15: повторная реклама любых ТГ/ТТ каналов после уже выданного мута карается перманентным баном без права на обжалование.'
+                date: '23.12.2026',
+                body: 'Коллеги, с наступающим! Напоминаем про пункт 1.4: повторная реклама ТТ/ТГК или кланов карается баном без права на обжалование.'
             },
             {
-                title: 'Открыт набор на пост Модератора',
+                title: 'Обзвон ТОЛЬКО на пост модератора',
                 tag: 'Набор',
-                author: 'Заместитель Главного Модератора (ЗГМ)',
-                date: '19.12.2026',
-                body: 'Проводим обзвоны кандидатов ежедневно с 17:00 до 20:00 МСК. Используйте вкладку «База для обзвона» на этом портале для фиксации баллов кандидатов.'
+                author: 'Куратор модерации',
+                date: '23.12.2026',
+                body: 'База обзвона обновлена: вопросы с 3 вариантами ответа по правилам чата и модерации.'
             }
         ];
 
@@ -529,10 +688,9 @@
             editorMode: false,
             activeTab: 'roster',
             roleFilter: 'ALL',
-            activeQCat: 'mod',
             hideAnswers: false,
             searchQuery: '',
-            scores: {},
+            selectedAnswers: {},
             staffList: [],
             newsList: [],
             dbReady: false,
@@ -540,19 +698,13 @@
             musicPlaying: false
         };
 
-        // --- Снежинки ---
         (function initSnow() {
             const canvas = document.getElementById('snowCanvas');
             const ctx = canvas.getContext('2d');
             let flakes = [];
-
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
             resize();
             window.addEventListener('resize', resize);
-
             for (let i = 0; i < 65; i++) {
                 flakes.push({
                     x: Math.random() * canvas.width,
@@ -563,7 +715,6 @@
                     alpha: Math.random() * 0.65 + 0.2
                 });
             }
-
             function tick() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 for (const f of flakes) {
@@ -582,7 +733,6 @@
             tick();
         })();
 
-        // --- Новогодняя мелодия (Tone.js) ---
         let musicLoop = null;
         let musicSynth = null;
         const MELODY = [
@@ -929,9 +1079,15 @@
 
         function renderQuestions() {
             const container = document.getElementById('questionsContainer');
-            const list = INTERVIEW_DATA[state.activeQCat] || [];
+            document.getElementById('interviewCountBadge').textContent = MOD_INTERVIEW_QUESTIONS.length;
             const query = state.searchQuery.toLowerCase().trim();
-            const filtered = query ? list.filter(item => item.q.toLowerCase().includes(query) || item.a.toLowerCase().includes(query)) : list;
+            const filtered = query
+                ? MOD_INTERVIEW_QUESTIONS.filter(item =>
+                    item.q.toLowerCase().includes(query) ||
+                    item.rule.toLowerCase().includes(query) ||
+                    item.options.some(o => o.toLowerCase().includes(query))
+                )
+                : MOD_INTERVIEW_QUESTIONS;
             updateScoreBar();
 
             if (filtered.length === 0) {
@@ -939,53 +1095,75 @@
                 return;
             }
 
+            const letters = ['A', 'B', 'C'];
+
             container.innerHTML = filtered.map((item, index) => {
-                const status = state.scores[item.id];
-                const cardBorder = status === 'correct' ? 'border-emerald-500/60 bg-emerald-950/10' : status === 'wrong' ? 'border-rose-500/60 bg-rose-950/10' : 'border-so2-border bg-so2-card';
-                const answerColor = item.a.toLowerCase().includes('бан') ? 'text-rose-400' : 'text-so2-gold';
+                const chosen = state.selectedAnswers[item.id];
+                const hasChosen = chosen !== undefined;
+                const isCorrect = hasChosen && chosen === item.correct;
+                const cardBorder = !hasChosen
+                    ? 'border-so2-border bg-so2-card'
+                    : isCorrect
+                        ? 'border-emerald-500/60 bg-emerald-950/10'
+                        : 'border-rose-500/60 bg-rose-950/10';
 
                 return `
-                    <div class="${cardBorder} border rounded-xl p-4 sm:p-5 transition-all">
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                            <div class="space-y-2.5 flex-1">
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-xs text-slate-400">#${index + 1}</span>
-                                    <h3 class="text-base font-semibold text-white leading-snug">${escapeHtml(item.q)}</h3>
-                                </div>
-                                <div onclick="revealSingleAnswer('${item.id}')" class="cursor-pointer select-none">
-                                    <div id="ans-${item.id}" class="${state.hideAnswers ? 'blur-md opacity-40 hover:opacity-60' : ''} transition-all duration-200 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/40 border border-white/5">
-                                        <span class="text-xs font-tactical uppercase tracking-wider text-slate-400">👉 Ответ:</span>
-                                        <span class="text-sm font-bold ${answerColor}">${escapeHtml(item.a)}</span>
-                                    </div>
-                                    ${state.hideAnswers ? '<span class="ml-2 text-[11px] text-sky-300 font-tactical uppercase tracking-wider">(нажмите, чтобы открыть)</span>' : ''}
-                                </div>
+                    <div class="${cardBorder} border rounded-xl p-4 sm:p-5 transition-all space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-xs text-slate-400">#${index + 1}</span>
+                                <span class="px-2 py-0.5 rounded bg-so2-gold/10 border border-so2-gold/30 font-mono text-xs text-so2-gold">${escapeHtml(item.rule)}</span>
+                                <h3 class="text-base font-semibold text-white leading-snug">${escapeHtml(item.q)}</h3>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                                <button onclick="markQuestion('${item.id}', 'correct')" class="px-3 py-2 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider border transition ${status === 'correct' ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-so2-bg text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/15'}">✓ Верно +1</button>
-                                <button onclick="markQuestion('${item.id}', 'wrong')" class="px-3 py-2 rounded-lg text-xs font-tactical font-bold uppercase tracking-wider border transition ${status === 'wrong' ? 'bg-rose-500 text-white border-rose-400' : 'bg-so2-bg text-rose-400 border-rose-500/30 hover:bg-rose-500/15'}">✕ Ошибка</button>
-                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                            ${item.options.map((opt, optIdx) => {
+                                const isSelected = chosen === optIdx;
+                                const isRightOpt = optIdx === item.correct;
+                                let btnClass = 'bg-so2-bg border-so2-border text-slate-200 hover:border-so2-gold/60';
+                                if (hasChosen) {
+                                    if (isSelected && isRightOpt) btnClass = 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-semibold';
+                                    else if (isSelected && !isRightOpt) btnClass = 'bg-rose-500/20 border-rose-400 text-rose-300 font-semibold';
+                                    else if (!state.hideAnswers && isRightOpt) btnClass = 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200';
+                                    else btnClass = 'bg-so2-bg/60 border-so2-border/60 text-slate-400';
+                                } else if (!state.hideAnswers && isRightOpt) {
+                                    btnClass = 'bg-so2-bg border-emerald-500/35 text-slate-200 hover:border-emerald-400';
+                                }
+
+                                return `
+                                    <button onclick="selectOption('${item.id}', ${optIdx})" class="text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnClass}">
+                                        <span class="px-1.5 py-0.5 rounded bg-black/35 font-mono text-xs shrink-0">${letters[optIdx]}</span>
+                                        <span class="leading-snug">${escapeHtml(opt)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        window.revealSingleAnswer = function(id) {
-            const el = document.getElementById('ans-' + id);
-            if (el) { el.classList.remove('blur-md', 'opacity-40'); playTacticalClick(520); }
-        };
-
-        window.markQuestion = function(id, result) {
-            if (state.scores[id] === result) delete state.scores[id];
-            else { state.scores[id] = result; playTacticalClick(result === 'correct' ? 880 : 260); }
+        window.selectOption = function(qid, optIdx) {
+            const q = MOD_INTERVIEW_QUESTIONS.find(x => x.id === qid);
+            if (!q) return;
+            if (state.selectedAnswers[qid] === optIdx) delete state.selectedAnswers[qid];
+            else {
+                state.selectedAnswers[qid] = optIdx;
+                playTacticalClick(optIdx === q.correct ? 880 : 260);
+            }
             renderQuestions();
         };
 
         function updateScoreBar() {
-            const list = INTERVIEW_DATA[state.activeQCat] || [];
-            const total = list.length;
+            const total = MOD_INTERVIEW_QUESTIONS.length;
             let correct = 0, wrong = 0;
-            list.forEach(q => { if (state.scores[q.id] === 'correct') correct++; if (state.scores[q.id] === 'wrong') wrong++; });
+            MOD_INTERVIEW_QUESTIONS.forEach(q => {
+                const chosen = state.selectedAnswers[q.id];
+                if (chosen === undefined) return;
+                if (chosen === q.correct) correct++;
+                else wrong++;
+            });
             const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
             document.getElementById('scoreCorrect').textContent = correct;
             document.getElementById('scoreWrong').textContent = wrong;
@@ -1022,31 +1200,18 @@
             });
         });
 
-        document.querySelectorAll('.qcat-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.activeQCat = btn.dataset.qcat;
-                document.querySelectorAll('.qcat-btn').forEach(b => { b.classList.remove('bg-violet-600', 'bg-rose-600', 'bg-so2-gold', 'text-white', 'text-black', 'shadow-lg'); b.classList.add('bg-so2-bg'); });
-                btn.classList.remove('bg-so2-bg');
-                if (state.activeQCat === 'mod') btn.classList.add('bg-violet-600', 'text-white', 'shadow-lg');
-                else if (state.activeQCat === 'zgm') btn.classList.add('bg-rose-600', 'text-white', 'shadow-lg');
-                else btn.classList.add('bg-so2-gold', 'text-black', 'shadow-lg');
-                playTacticalClick(650);
-                renderQuestions();
-            });
-        });
-
         document.getElementById('questionSearchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderQuestions(); });
 
         document.getElementById('toggleHideAnswersBtn').addEventListener('click', () => {
             state.hideAnswers = !state.hideAnswers;
-            document.getElementById('hideAnswersText').textContent = state.hideAnswers ? 'Режим обзвона: Ответы СКРЫТЫ' : 'Режим обзвона: Ответы видны';
+            document.getElementById('hideAnswersText').textContent = state.hideAnswers ? 'Подсказки: Скрыты' : 'Подсказки: Видны';
             document.getElementById('eyeIcon').textContent = state.hideAnswers ? '🙈' : '👁️';
             playTacticalClick(700);
             renderQuestions();
         });
 
         document.getElementById('resetScoreBtn').addEventListener('click', () => {
-            state.scores = {};
+            state.selectedAnswers = {};
             playTacticalClick(400);
             renderQuestions();
             showToast('Счётчик сброшен', 'Готово к обзвону следующего кандидата.', 'info');
@@ -1095,7 +1260,7 @@
 
         document.getElementById('goldBegBtn').addEventListener('click', () => {
             playTacticalClick(220, '8n');
-            showToast('⚠️ НАРУШЕНИЕ ПРАВИЛА №9', 'Попрошайничество («дайте голду») — Мут 30 минут!', 'danger');
+            showToast('⚠️ НАРУШЕНИЕ П. 1.8', 'Попрошайничество — Мут 30 минут!', 'danger');
         });
 
         document.getElementById('c4WidgetBtn').addEventListener('click', () => {
